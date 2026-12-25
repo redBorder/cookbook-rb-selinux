@@ -1,6 +1,14 @@
 cookbook-rb-selinux CHANGELOG
 ===============
 
+## 1.0.4
+
+  - Miguel Negrón
+    - [8a837c8] Merge pull request #44 from redBorder/bugfix/selinux_module_remove
+  - manegron
+    - [8a837c8] Merge pull request #44 from redBorder/bugfix/selinux_module_remove
+    - [ef369a6] Remove the leftover SELinux modules in rb-selinux :remove
+
 ## 1.0.3
 
   - Miguel Negrón
