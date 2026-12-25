@@ -1,6 +1,8 @@
 # Cookbook:: rb-selinux
 # Provider:: config
 
+include Selinux::Helper
+
 action :add do
   begin
 
@@ -15,9 +17,10 @@ action :add do
 
     # manager
     execute "semodule -i /etc/selinux/#{manager_module}.pp" do
+      command selinux_module_install(manager_module) unless manager_module.empty?
       only_if { !manager_module.empty? && ::File.exist?("/etc/selinux/#{manager_module}.pp") }
       not_if 'getenforce | grep Disabled'
-      not_if "semodule -l | grep '^#{manager_module}\\s'"
+      not_if { selinux_module_current?(manager_module) }
     end
 
     %w(nis_enabled domain_can_mmap_files).each do |sebool|
@@ -30,16 +33,18 @@ action :add do
 
     # ips
     execute "semodule -i /etc/selinux/#{ips_module}.pp" do
+      command selinux_module_install(ips_module) unless ips_module.empty?
       only_if { !ips_module.empty? && ::File.exist?("/etc/selinux/#{ips_module}.pp") }
       not_if 'getenforce | grep Disabled'
-      not_if "semodule -l | grep '^#{ips_module}\\s'"
+      not_if { selinux_module_current?(ips_module) }
     end
 
     # intrusion
     execute "semodule -i /etc/selinux/#{intrusion_module}.pp" do
+      command selinux_module_install(intrusion_module) unless intrusion_module.empty?
       only_if { !intrusion_module.empty? && ::File.exist?("/etc/selinux/#{intrusion_module}.pp") }
       not_if 'getenforce | grep Disabled'
-      not_if "semodule -l | grep '^#{intrusion_module}\\s'"
+      not_if { selinux_module_current?(intrusion_module) }
     end
 
     # snmptrapd (ips & intrusion) sends the traps to http2k (cloud) or kafka (manager)
@@ -90,9 +95,10 @@ action :add do
 
     # proxy
     execute "semodule -i /etc/selinux/#{proxy_module}.pp" do
+      command selinux_module_install(proxy_module) unless proxy_module.empty?
       only_if { !proxy_module.empty? && ::File.exist?("/etc/selinux/#{proxy_module}.pp") }
       not_if 'getenforce | grep Disabled'
-      not_if "semodule -l | grep '^#{proxy_module}\\s'"
+      not_if { selinux_module_current?(proxy_module) }
     end
 
     execute 'setsebool -P nis_enabled 1' do
