@@ -1,6 +1,14 @@
 cookbook-rb-selinux CHANGELOG
 ===============
 
+## 1.0.3
+
+  - Miguel Negrón
+    - [d6a7039] Merge pull request #43 from redBorder/improvement/faster_chef_guards
+  - manegron
+    - [d6a7039] Merge pull request #43 from redBorder/improvement/faster_chef_guards
+    - [3bc03d3] Install the selinux modules only when they are missing or changed
+
 ## 1.0.2
 
   - José Jiménez
