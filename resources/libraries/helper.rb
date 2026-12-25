@@ -12,9 +12,20 @@ module Selinux
       pp = "/etc/selinux/#{name}.pp"
       stamp = "#{SELINUX_STAMP_DIR}/#{name}.pp.sha256"
       return false unless ::File.exist?(pp) && ::File.exist?(stamp)
-      return false unless shell_out('semodule -l').stdout.split("\n").map { |l| l.split.first }.include?(name)
+      return false unless selinux_module_loaded?(name)
 
       ::File.read(stamp).strip == Digest::SHA256.file(pp).hexdigest
+    end
+
+    # True when the module is loaded. semodule -l lists only the names (no version) in EL9:
+    # a grep of '^name\s' never matches
+    def selinux_module_loaded?(name)
+      shell_out('semodule -l').stdout.split("\n").map { |l| l.split.first }.include?(name)
+    end
+
+    # Command that removes the module and its sha256
+    def selinux_module_remove(name)
+      "semodule -r #{name} && rm -f #{SELINUX_STAMP_DIR}/#{name}.pp.sha256"
     end
 
     # Command that installs the module and saves the sha256 of its .pp

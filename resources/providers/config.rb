@@ -115,17 +115,19 @@ end
 
 action :remove do
   begin
-
+    # Only the leftovers: the module of a package that is no longer installed (with the package
+    # installed, the module stays, ready for when SELinux is enabled again)
     manager_module = shell_out('rpm -qa | grep redborder-manager').stdout.chomp.empty? ? 'redborder-manager' : ''
     ips_module = shell_out('rpm -qa | grep redborder-ips').stdout.chomp.empty? ? 'redborder-ips' : ''
-    intrusion_module = shell_out('rpm -qa | grep redborder-intrusion_module').stdout.chomp.empty? ? 'redborder-intrusion_module' : ''
+    intrusion_module = shell_out('rpm -qa | grep redborder-intrusion').stdout.chomp.empty? ? 'redborder-intrusion' : ''
     proxy_module = shell_out('rpm -qa | grep redborder-proxy').stdout.chomp.empty? ? 'redborder-proxy' : ''
 
     # manager
     execute "semodule -r #{manager_module}" do
+      command selinux_module_remove(manager_module) unless manager_module.empty?
       not_if { manager_module.empty? }
       only_if 'getenforce | grep Disabled'
-      only_if "semodule -l | grep '^#{manager_module}\\s'"
+      only_if { selinux_module_loaded?(manager_module) }
     end
 
     %w(nis_enabled domain_can_mmap_files).each do |sebool|
@@ -138,23 +140,26 @@ action :remove do
 
     # ips
     execute "semodule -r #{ips_module}" do
+      command selinux_module_remove(ips_module) unless ips_module.empty?
       not_if { ips_module.empty? }
       only_if 'getenforce | grep Disabled'
-      only_if "semodule -l | grep '^#{ips_module}\\s'"
+      only_if { selinux_module_loaded?(ips_module) }
     end
 
     # proxy
     execute "semodule -r #{proxy_module}" do
+      command selinux_module_remove(proxy_module) unless proxy_module.empty?
       not_if { proxy_module.empty? }
       only_if 'getenforce | grep Disabled'
-      only_if "semodule -l | grep '^#{proxy_module}\\s'"
+      only_if { selinux_module_loaded?(proxy_module) }
     end
 
     # intrusion
     execute "semodule -r #{intrusion_module}" do
+      command selinux_module_remove(intrusion_module) unless intrusion_module.empty?
       not_if { intrusion_module.empty? }
       only_if 'getenforce | grep Disabled'
-      only_if "semodule -l | grep '^#{intrusion_module}\\s'"
+      only_if { selinux_module_loaded?(intrusion_module) }
     end
 
     Chef::Log.info('rb-selinux cookbook has been processed')
