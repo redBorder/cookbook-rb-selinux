@@ -1,6 +1,13 @@
 cookbook-rb-selinux CHANGELOG
 ===============
 
+## 1.0.5
+
+  - Miguel Negrón
+    - [7ba2b92] Merge pull request #45 from redBorder/feature/sbom
+  - manegron
+    - [7ba2b92] Generate the SBOM and the vulnerability report of each release
+
 ## 1.0.4
 
   - Miguel Negrón
