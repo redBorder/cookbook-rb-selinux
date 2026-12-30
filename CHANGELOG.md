@@ -1,6 +1,13 @@
 cookbook-rb-selinux CHANGELOG
 ===============
 
+## 1.0.7
+
+  - Miguel Negrón
+    - [f754794] Merge pull request #50 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [8e1d235] Update the pinned actions to their Node 24 versions
+
 ## 1.0.6
 
   - Miguel Negrón
