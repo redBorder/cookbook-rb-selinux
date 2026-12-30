@@ -1,6 +1,13 @@
 cookbook-rb-selinux CHANGELOG
 ===============
 
+## 1.0.8
+
+  - Miguel Negrón
+    - [cef16e0] Merge pull request #51 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [00407cc] Add the cookbook dependencies and the installed packages to the SBOM
+
 ## 1.0.7
 
   - Miguel Negrón
