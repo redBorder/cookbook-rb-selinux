@@ -1,6 +1,13 @@
 cookbook-rb-selinux CHANGELOG
 ===============
 
+## 1.0.6
+
+  - Miguel Negrón
+    - [38650b3] Merge pull request #46 from redBorder/improvement/#27985_pin_ci_tools
+  - manegron
+    - [ac1ecb1] Pin the CI tools and restrict the workflow token
+
 ## 1.0.5
 
   - Miguel Negrón
